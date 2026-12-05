@@ -1,0 +1,25 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Pi-hole persistent configuration
+docker/primary/etc-pihole/
+docker/secondary/etc-pihole/
+
+# Backups
+backups/
+*.backup
+*.tar
+*.tar.gz
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
