@@ -1,0 +1,31 @@
+
+services:
+  pihole:
+    container_name: pihole-secondary
+    image: pihole/pihole:latest
+    hostname: pihole-secondary
+    restart: unless-stopped
+
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "80:80/tcp"
+
+    environment:
+      TZ: ${TZ}
+      FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
+      FTLCONF_dns_listeningMode: all
+      FTLCONF_dns_upstreams: ${PIHOLE_DNS_UPSTREAMS}
+
+    volumes:
+      - ./etc-pihole:/etc/pihole
+
+    cap_add:
+      - NET_ADMIN
+
+    networks:
+      - pihole_network
+
+networks:
+  pihole_network:
+    driver: bridge
