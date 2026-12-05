@@ -1,27 +1,24 @@
 
 services:
   pihole:
-    container_name: pihole
+    container_name: pihole-primary
     image: pihole/pihole:latest
     hostname: pihole-primary
     restart: unless-stopped
 
     ports:
-      - "53:53/tcp"
-      - "53:53/udp"
-      - "80:80/tcp"
+      - "192.168.50.10:53:53/tcp"
+      - "192.168.50.10:53:53/udp"
+      - "192.168.50.10:8080:80/tcp"
 
     environment:
       TZ: ${TZ}
       FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
-      FTLCONF_dns_listeningMode: all
+      FTLCONF_dns_listeningMode: ALL
       FTLCONF_dns_upstreams: ${PIHOLE_DNS_UPSTREAMS}
 
     volumes:
       - ./docker/primary/etc-pihole:/etc/pihole
-
-    cap_add:
-      - NET_ADMIN
 
     networks:
       - pihole_network
